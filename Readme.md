@@ -1,191 +1,59 @@
-# 📊 AI TraceFinder: Forensic Scanner Identification
-
-Detecting document forgery by analyzing a scanner's unique digital fingerprint.
-
----
-
-## 📘 Table of Contents
-- [About the Project](#-about-the-project)
-- [Tech Stack](#-tech-stack)
-- [Features](#-features)
-- [Demo / Screenshots](#-demo--screenshots)
-- [Installation](#-installation)
-- [Usage](#-usage)
-- [Project Structure](#-project-structure)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Contact](#-contact)
+# 🧠 AI TraceFinder  
+### *Forensic Scanner Source Identification using Machine Learning*
 
 ---
 
-## 🎯 About the Project
+## 📖 Overview
 
-Scanned documents like legal agreements, official certificates, and financial records are easy to forge. It's often impossible to tell if a scanned document is legitimate or if it was created using an unauthorized, fraudulent device.
+Digital forgery is one of the most pressing issues in the modern era of scanned documentation. Official records, certificates, and contracts can be easily manipulated, making it difficult to trace the authenticity of their origin.
 
-**AI TraceFinder** solves this problem by identifying the source scanner used to create a digital image.
+**AI TraceFinder** is an AI-powered forensic analysis system that determines **which scanner model** was used to generate a digital scan.  
+Each scanner device leaves behind its own **subtle, invisible artifacts** — noise patterns, texture discrepancies, and compression signatures — which can serve as unique digital fingerprints.
 
-Every scanner, due to its unique hardware, introduces microscopic and invisible *“fingerprints”* into an image. These include specific noise patterns, texture artifacts, and compression traces. This project uses machine learning to train models that recognize these unique signatures, allowing you to:
-
-- Attribute a scanned document to a specific scanner model.  
-- Detect forgeries where unauthorized scanners were used.  
-- Verify the authenticity of scanned evidence in a forensic context.
+By analyzing these microscopic features, **AI TraceFinder** enables:
+- Identification of the source scanner model.
+- Detection of forged or unauthorized document scans.
+- Forensic validation of document authenticity.
 
 ---
 
-## 🛠 Tech Stack
+## ⚙️ Tech Stack
 
-This project leverages a modern stack for machine learning, image processing, and web application delivery.
-
-| Category | Technology | Purpose |
-|-----------|-------------|----------|
-| **Backend & ML** | **Python** | Core programming language |
-| | **Scikit-learn** | Random Forest & SVM (Baseline Models) |
-| | **Pandas** | Data manipulation and CSV handling |
-| | **OpenCV** | Image processing (loading, color conversion, etc.) |
-| | **NumPy** | numerical operations |
-| | **TensorFlow / Keras** | For CNN Model |
-| **Frontend & UI** | **Streamlit** | Creating the interactive web application |
-| | **Matplotlib & Seaborn** | Data visualization (confusion matrix, plots) |
-| | **Pillow (PIL)** | Displaying sample images in the UI |
-| **Tooling** | **Git & GitHub** | Version control and source management |
-| | **venv** | Python virtual environment management |
+| Layer | Tools Used | Description |
+|-------|-------------|-------------|
+| **Core Language** | Python 3.x | Foundation of the project |
+| **Image Processing** | OpenCV, Pillow (PIL) | Preprocessing and artifact extraction |
+| **Data Handling** | NumPy, Pandas | Numerical and structured data manipulation |
+| **Machine Learning** | Scikit-learn | Baseline models (SVM, Random Forest) |
+| **Deep Learning** | TensorFlow / Keras | Convolutional Neural Network for classification |
+| **Visualization** | Matplotlib, Seaborn | Metrics visualization and data insights |
+| **Frontend** | Streamlit | Interactive UI for analysis and prediction |
+| **Version Control** | Git, GitHub | Source and version management |
 
 ---
 
 ## ✨ Features
 
-- 🧩 **Modular Feature Extraction:** Streamlit app to scan image directories, extract 10+ metadata features, and generate a feature CSV.  
-- 📊 **Data Visualization:** View class distribution graphs, sample images from each class, and a full data preview.  
-- 💾 **Downloadable Results:** Download the complete feature CSV directly from the app.  
-- 🤖 **Baseline Model Pipeline:**  
-  - **Train:** Build Random Forest and SVM models from the feature CSV.  
-  - **Evaluate:** View detailed classification reports and confusion matrices for both models.  
-  - **Predict:** Upload any image for instant scanner identification.  
-- 🔀 **Dual Model Support:** Choose between Random Forest or SVM for your prediction.  
-- 🧠 **Deep Learning Model:** Integration of a CNN for end-to-end image-based classification.
+- 🔍 **Scanner Fingerprint Recognition** – Identify the unique digital signature of each scanner.
+- 🧩 **Feature Extraction System** – Generate over 10 descriptive metadata and texture-based features per image.
+- 🧠 **Hybrid Model Support** – Compare ML (SVM, RF) and CNN architectures in one platform.
+- 📊 **Comprehensive Visualization** – Confusion matrices, class distributions, and feature trends.
+- 🧾 **Report Export** – Download results and feature tables as CSV directly from the app.
+- 🌐 **Interactive Web Interface** – Intuitive Streamlit-based application for end users.
 
 ---
 
-## 📸 Demo / Screenshots
+## 🧬 System Flow
 
-1.  **Main Prediction App**
-    ![Main prediction app demo](./img/Main%20Prediction%20App.png)
-
-2.  **Feature Extraction App**
-    ![Feature extraction app demo](./img/Feature%20Extraction%20App.png)
-
-3.  **Model Evaluation Page**
-    ![Model evaluation demo](./img/Model%20Evaluation%20Page.png)
-
-4.  **Data Visualization Page**
-    ![Data visualization demo](./img/Data%20Visualization%20Page.png)
-
----
-
-## 📈 Accuracy & Performance
-* **Hybrid CNN model test accuracy: 82.21%**
-* **Overall weighted avg:** Precision 0.83, Recall 0.82, F1-score 0.82, Test sample(517 images)
-
----
-
-## 🚀 Installation
-
-Follow these steps to set up the project locally.
-
-### 1️⃣ Clone the repository
-```bash
-git clone https://github.com/PriyanshPorwal999/AI_ML_TraceFinder.git
-cd AI_ML_TraceFinder
-
-
-
-
-
-<!-- #  AI TraceFinder — Forensic Scanner Identification  
-
-##  Overview  
-AI TraceFinder is a forensic machine learning platform that identifies the **source scanner device** used to digitize a document or image. Each scanner (brand/model) introduces unique **noise, texture, and compression artifacts** that serve as a fingerprint. By analyzing these patterns, AI TraceFinder enables **fraud detection, authentication, and forensic validation** in scanned documents.  
-
----
-
-##  Goals & Objectives  
-- Collect and label scanned document datasets from multiple scanners  
-- Robust preprocessing (resize, grayscale, normalize, denoise)  
-- Extract scanner-specific features (noise, FFT, PRNU, texture descriptors)  
-- Train classification models (ML + CNN)  
-- Apply explainability tools (Grad-CAM, SHAP)  
-- **Deploy an interactive app for scanner source identification**  
-- Deliver **accurate, interpretable results** for forensic and legal use cases  
-
----
-
-##  Methodology 
-1. **Data Collection & Labeling**  
-   - Gather scans from 3–5 scanner models/brands  
-   - Create a structured, labeled dataset  
-
-2. **Preprocessing**  
-   - Resize, grayscale, normalize  
-   - Optional: denoise to highlight artifacts  
-
-3. **Feature Extraction**  
-   - PRNU patterns, FFT, texture descriptors (LBP, edge features)  
-
-4. **Model Training**  
-   - Baseline ML: SVM, Random Forest, Logistic Regression  
-   - Deep Learning: CNN with augmentation  
-
-5. **Evaluation & Explainability**  
-   - Metrics: Accuracy, F1-score, Confusion Matrix  
-   - Interpretability: Grad-CAM, SHAP feature maps  
-
-6. **Deployment**  
-   - Streamlit app → upload scanned image → predict scanner model  
-   - Display confidence score and key feature regions  
-
----
-
-##  Actionable Insights for Forensics  
-- **Source Attribution:** Identify which scanner created a scanned copy of a document.  
-- **Fraud Detection:** Detect forgeries where unauthorized scanners were used.  
-- **Legal Verification:** Validate whether scanned evidence originated from approved devices.  
-- **Tamper Resistance:** Differentiate between authentic vs. tampered scans.  
-- **Explainability:** Provide visual evidence of how classification was made.  
-
----
-
-##  Architecture (Conceptual)  
-Input ➜ Preprocessing ➜ Feature Extraction + Modeling ➜ Evaluation & Explainability ➜ Prediction App  
-
----
-
-## ⏳ 8-Week Roadmap (Milestones)  
-- **W1:** Dataset collection (min. 3–5 scanners), labeling, metadata analysis  
-- **W2:** Preprocessing pipeline (resize, grayscale, normalize, optional denoise)  
-- **W3:** Feature extraction (noise maps, FFT, LBP, texture descriptors)  
-- **W4:** Baseline ML models (SVM, RF, Logistic Regression) + evaluation  
-- **W5:** CNN model training with augmentation, hyperparameter tuning  
-- **W6:** Model evaluation (accuracy, F1, confusion matrix) + Grad-CAM/SHAP analysis  
-- **W7:** Streamlit app development → image upload, prediction, confidence output  
-- **W8:** Final documentation, results, presentation, and demo handover  
-
----
-
-##  Suggested Project Structure  
-```bash
-ai-tracefinder/
-├─ app.py              
-├─ src/
-│  ├─ ingest/           
-│  ├─ preprocess/        
-│  ├─ features/          
-│  ├─ models/            
-│  ├─ explain/           
-│  └─ utils/             
-├─ data/                 
-├─ notebooks/            
-├─ reports/              
-└─ README.md
-``` -->
-
-
+AI_TraceFinder/
+├── app.py                   # Streamlit web interface
+├── src/
+│   ├── data/                # Input and processed datasets
+│   ├── preprocess/          # Preprocessing pipelines
+│   ├── features/            # Feature extraction scripts
+│   ├── models/              # ML and CNN model definitions
+│   ├── evaluation/          # Evaluation metrics and reports
+│   └── utils/               # Utility functions
+├── img/                     # Screenshots and demo images
+├── requirements.txt         # Dependencies
+└── README.md                # Documentation
