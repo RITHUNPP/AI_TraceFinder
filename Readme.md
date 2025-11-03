@@ -45,15 +45,123 @@ By analyzing these microscopic features, **AI TraceFinder** enables:
 
 ## 🧬 System Flow
 
-AI_TraceFinder/
-├── app.py                   # Streamlit web interface
-├── src/
-│   ├── data/                # Input and processed datasets
-│   ├── preprocess/          # Preprocessing pipelines
-│   ├── features/            # Feature extraction scripts
-│   ├── models/              # ML and CNN model definitions
-│   ├── evaluation/          # Evaluation metrics and reports
-│   └── utils/               # Utility functions
-├── img/                     # Screenshots and demo images
-├── requirements.txt         # Dependencies
-└── README.md                # Documentation
+## 🖼 Demo / Screenshots
+
+Upload your screenshots here once ready!  
+Example structure:
+
+1. *Main Prediction App*
+   ![Main Prediction App](./img/Main_Prediction_App.png)
+
+2. *Feature Extraction Interface*
+   ![Feature Extraction Interface](./img/Feature_Extraction_App.png)
+
+3. *Model Evaluation Page*
+   ![Model Evaluation](./img/Model_Evaluation_Page.png)
+
+4. *Data Visualization*
+   ![Data Visualization](./img/Data_Visualization.png)
+
+---
+
+## 📈 Accuracy & Performance
+
+| Metric | Value |
+|--------|--------|
+| *Test Accuracy (CNN)* | *82.21%* |
+| *Precision* | 0.83 |
+| *Recall* | 0.82 |
+| *F1-Score* | 0.82 |
+| *Test Samples* | 517 images |
+
+---
+
+## 🚀 Installation
+
+Follow these steps to set up the project locally.
+
+### 1️⃣ Clone the Repository
+```bash
+git clone https://github.com/debdotta/AI_TraceFinder.git
+cd AI_TraceFinder
+---
+
+##  Goals & Objectives  
+- Collect and label scanned document datasets from multiple scanners  
+- Robust preprocessing (resize, grayscale, normalize, denoise)  
+- Extract scanner-specific features (noise, FFT, PRNU, texture descriptors)  
+- Train classification models (ML + CNN)  
+- Apply explainability tools (Grad-CAM, SHAP)  
+- **Deploy an interactive app for scanner source identification**  
+- Deliver **accurate, interpretable results** for forensic and legal use cases  
+
+---
+
+##  Methodology 
+1. **Data Collection & Labeling**  
+   - Gather scans from 3–5 scanner models/brands  
+   - Create a structured, labeled dataset  
+
+2. **Preprocessing**  
+   - Resize, grayscale, normalize  
+   - Optional: denoise to highlight artifacts  
+
+3. **Feature Extraction**  
+   - PRNU patterns, FFT, texture descriptors (LBP, edge features)  
+
+4. **Model Training**  
+   - Baseline ML: SVM, Random Forest, Logistic Regression  
+   - Deep Learning: CNN with augmentation  
+
+5. **Evaluation & Explainability**  
+   - Metrics: Accuracy, F1-score, Confusion Matrix  
+   - Interpretability: Grad-CAM, SHAP feature maps  
+
+6. **Deployment**  
+   - Streamlit app → upload scanned image → predict scanner model  
+   - Display confidence score and key feature regions  
+
+---
+
+##  Actionable Insights for Forensics  
+- **Source Attribution:** Identify which scanner created a scanned copy of a document.  
+- **Fraud Detection:** Detect forgeries where unauthorized scanners were used.  
+- **Legal Verification:** Validate whether scanned evidence originated from approved devices.  
+- **Tamper Resistance:** Differentiate between authentic vs. tampered scans.  
+- **Explainability:** Provide visual evidence of how classification was made.  
+
+---
+
+##  Architecture (Conceptual)  
+Input ➜ Preprocessing ➜ Feature Extraction + Modeling ➜ Evaluation & Explainability ➜ Prediction App  
+
+---
+
+## ⏳ 8-Week Roadmap (Milestones)  
+- **W1:** Dataset collection (min. 3–5 scanners), labeling, metadata analysis  
+- **W2:** Preprocessing pipeline (resize, grayscale, normalize, optional denoise)  
+- **W3:** Feature extraction (noise maps, FFT, LBP, texture descriptors)  
+- **W4:** Baseline ML models (SVM, RF, Logistic Regression) + evaluation  
+- **W5:** CNN model training with augmentation, hyperparameter tuning  
+- **W6:** Model evaluation (accuracy, F1, confusion matrix) + Grad-CAM/SHAP analysis  
+- **W7:** Streamlit app development → image upload, prediction, confidence output  
+- **W8:** Final documentation, results, presentation, and demo handover  
+
+---
+
+##  Suggested Project Structure  
+```bash
+ai-tracefinder/
+├─ app.py              
+├─ src/
+│  ├─ ingest/           
+│  ├─ preprocess/        
+│  ├─ features/          
+│  ├─ models/            
+│  ├─ explain/           
+│  └─ utils/             
+├─ data/                 
+├─ notebooks/            
+├─ reports/              
+└─ README.md
+```
