@@ -82,7 +82,7 @@ Follow these steps to set up the project locally.
 
 ### 1️⃣ Clone the Repository
 ```bash
-git clone https://github.com/debdotta/AI_TraceFinder.git
+git clone https://github.com/RITHUNPP/AI_TraceFinder.git
 cd AI_TraceFinder
 ---
 
