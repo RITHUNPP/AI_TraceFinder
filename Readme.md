@@ -165,3 +165,36 @@ ai-tracefinder/
 ├─ reports/              
 └─ README.md
 ```
+
+
+📈 Future Enhancements
+
+🧬 Integrate PRNU-based fingerprint extraction for finer scanner signature detection.
+
+🌐 Develop REST API for external forensic tools.
+
+🔍 Introduce model interpretability (Grad-CAM, SHAP) for visual reasoning.
+
+☁ Enable cloud deployment (AWS/GCP) for large-scale document verification.
+
+🧱 Expand dataset to support multi-brand scanner classification.
+
+
+
+---
+
+🧾 License
+
+Distributed under the MIT License.
+See the LICENSE file for more information.
+
+
+---
+
+👤 Author
+
+Rithun P P
+🎓 BSc Data Science and Applications — IIT Madras
+📍 Kerala, India
+📧 rithunpp231@gmail.com
+🌐 GitHub: RITHUNPP
